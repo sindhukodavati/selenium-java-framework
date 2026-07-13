@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--Root element of every Maven project.It tells Maven that this file follows the Maven POM (Project Object Model) specification.-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!--POM model version.This is NOT the Maven version or Java version.It defines the structure/rules of this pom.xml file. -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--Unique organization or company identifier.Example:com.google,org.apache-->
+    <groupId>com.sindhukodavati</groupId>
+
+    <!--Name of the project. -->
+    <artifactId>selenium-java-framework</artifactId>
+
+    <!--Current version of the project.SNAPSHOT = Development version,1.0= Stable release,1.1= Updated release -->
+    <version>1.0-SNAPSHOT</version>
+
+
+    <!--Global project properties.Define values here once and reuse them throughout the project.-->
+    <properties>
+        <!-- Compile source code using Java 21 -->
+        <maven.compiler.source>21</maven.compiler.source>
+
+        <!-- Generate Java 21 compatible bytecode -->
+        <maven.compiler.target>21</maven.compiler.target>
+        <!-- Dependency Versions -->
+        <selenium.version>4.44.0</selenium.version>
+        <testng.version>7.11.0</testng.version>
+        <webdrivermanager.version>6.3.0</webdrivermanager.version>
+    </properties>
+
+    <!--Project dependencies.Every external library required by this projectis added inside the dependencies section.-->
+    <dependencies>
+
+        <!--This dependency automatically downloads all required Selenium libraries (transitive dependencies).-->
+        <dependency>
+            <!-- Organization that owns Selenium -->
+            <groupId>org.seleniumhq.selenium</groupId>
+            <!-- Selenium Java library -->
+            <artifactId>selenium-java</artifactId>
+            <!-- Selenium version -->
+            <version>${selenium.version}</version>
+            <!-- Available only during test execution -->
+        </dependency>
+        <dependency>
+            <groupId>org.testng</groupId>
+            <artifactId>testng</artifactId>
+            <version>${testng.version}</version>
+            <!-- Available only during test execution -->
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>io.github.bonigarcia</groupId>
+            <artifactId>webdrivermanager</artifactId>
+            <version>${webdrivermanager.version}</version>
+        </dependency>
+
+    </dependencies>
+
+</project>
